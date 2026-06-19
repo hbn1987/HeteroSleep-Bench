@@ -1,0 +1,7 @@
+numpy
+scipy
+scikit-learn
+pyyaml
+torch
+mne
+pandas

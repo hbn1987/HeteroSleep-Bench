@@ -1,0 +1,154 @@
+seed: 42
+device: cpu
+num_threads: 4
+
+method: heterosleepnet
+
+model:
+  name: heterosleepnet
+  params:
+    in_ch: 3
+    samples: 3000
+    hidden: 64
+    num_classes: 5
+    seq_len: 20
+    nhead: 4
+    layers: 2
+    channel_dropout: 0.1
+    aux_weight: 0.03
+    dropout: 0.1
+
+train:
+  epochs: 20
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 5
+  num_workers: 0
+  max_train_batches: 220
+  max_val_batches: null
+  max_test_batches: null
+  max_minutes: 65
+  loss_type: balanced_ce
+  class_weight_power: 0.25
+  label_smoothing: 0.1
+
+experiments:
+  - name: sleepedf_to_isruc
+    description: sleepedf_to_isruc
+    data:
+      train_roots:
+        - .data/processed/sleepedf
+      val_roots:
+        - .data/processed/sleepedf
+      test_roots:
+        - .data/processed/isruc
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+    out_dir: runs/heterosleepnet_sleepedf_to_isruc
+
+  - name: isruc_to_sleepedf
+    description: isruc_to_sleepedf
+    data:
+      train_roots:
+        - .data/processed/isruc
+      val_roots:
+        - .data/processed/isruc
+      test_roots:
+        - .data/processed/sleepedf
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+    out_dir: runs/heterosleepnet_isruc_to_sleepedf
+
+  - name: multisource_to_cap
+    description: multisource_to_cap
+    data:
+      train_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      val_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      test_roots:
+        - .data/processed/cap
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+    out_dir: runs/heterosleepnet_multisource_to_cap
+
+  - name: missing_eeg_only
+    description: missing_eeg_only
+    data:
+      train_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      val_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      test_roots:
+        - .data/processed/isruc
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+      test_mask_mode: eeg_only
+    out_dir: runs/heterosleepnet_missing_eeg_only
+
+  - name: missing_eeg_eog
+    description: missing_eeg_eog
+    data:
+      train_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      val_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      test_roots:
+        - .data/processed/isruc
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+      test_mask_mode: eeg_eog
+    out_dir: runs/heterosleepnet_missing_eeg_eog
+
+  - name: missing_eeg_emg
+    description: missing_eeg_emg
+    data:
+      train_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      val_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      test_roots:
+        - .data/processed/isruc
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+      test_mask_mode: eeg_emg
+    out_dir: runs/heterosleepnet_missing_eeg_emg
+
+  - name: cap_eeg_only_external
+    description: cap_eeg_only_external
+    data:
+      train_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      val_roots:
+        - .data/processed/sleepedf
+        - .data/processed/isruc
+      test_roots:
+        - .data/processed/cap
+      seq_len: 20
+      stride: 10
+      max_subjects_per_dataset: null
+      mask_mode: full
+      test_mask_mode: eeg_only
+    out_dir: runs/heterosleepnet_cap_eeg_only_external
